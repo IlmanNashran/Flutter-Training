@@ -1,0 +1,186 @@
+import 'package:flutter/material.dart';
+
+class MyLoginAppBar extends StatefulWidget {
+  const MyLoginAppBar({super.key});
+
+  @override
+  State<MyLoginAppBar> createState() => _MyLoginAppBarState();
+}
+
+class _MyLoginAppBarState extends State<MyLoginAppBar> {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Login', style: TextStyle(
+          color: Color.fromARGB(255, 168, 91, 3),
+          fontWeight: FontWeight.bold),
+        ),
+        backgroundColor: Color.fromARGB(255, 227, 176, 119),
+        centerTitle: true,
+        elevation: 1,
+        iconTheme: const IconThemeData(
+          color: Color.fromARGB(255, 227, 176, 119),
+        ),
+
+      ),
+      backgroundColor: const Color(0xFFF8F9FA),
+      body: Column(
+        children: [
+          
+          Image.asset(
+            'lib/assets/FGV.jpg',
+            width: double.infinity,
+            height: 200,
+            fit: BoxFit.cover,
+          ),
+
+          const SizedBox(height: 30),
+
+          // Login Form Container
+          Expanded(
+            child: Container(
+              width: double.infinity,
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 20),
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(30),
+                  topRight: Radius.circular(30),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: Color(0x1A000000),
+                    blurRadius: 10,
+                    offset: Offset(0, -2),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 20),
+                  
+                  // Welcome Text
+                  const Text(
+                    'Welcome Back',
+                    style: TextStyle(
+                      fontSize: 28,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF2E7B32), // FGV Green
+                    ),
+                  ),
+                  const Text(
+                    'Sign in to your account',
+                    style: TextStyle(
+                      fontSize: 16,
+                      color: Color(0xFF666666),
+                    ),
+                  ),
+                  
+                  const SizedBox(height: 30),
+
+                  // Email Field
+                  TextFormField(
+                    decoration: InputDecoration(
+                      labelText: 'Email',
+                      labelStyle: const TextStyle(color: Color(0xFF2E7B32)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: const BorderSide(color: Color(0xFF2E7B32), width: 2),
+                      ),
+                      prefixIcon: const Icon(Icons.email_outlined, color: Color(0xFF2E7B32)),
+                      filled: true,
+                      fillColor: const Color(0xFFF5F5F5),
+                    ),
+                    keyboardType: TextInputType.emailAddress,
+                    validator: (value) => value!.isEmpty ? 'Please enter your email' : null, 
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Password Field
+                  TextFormField(
+                    decoration: InputDecoration(
+                      labelText: 'Password',
+                      labelStyle: const TextStyle(color: Color(0xFF2E7B32)),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: const BorderSide(color: Color(0xFFE0E0E0)),
+                      ),
+                      focusedBorder: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(15),
+                        borderSide: const BorderSide(color: Color(0xFF2E7B32), width: 2),
+                      ),
+                      prefixIcon: const Icon(Icons.lock_outline, color: Color(0xFF2E7B32)),
+                      filled: true,
+                      fillColor: const Color(0xFFF5F5F5),
+                    ),
+                    obscureText: true,
+                    validator: (value) => value!.isEmpty ? 'Please enter your password' : null,
+                  ),
+
+                  const SizedBox(height: 30),
+
+                  // Login Button
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.symmetric(horizontal: 0),
+                    child: ElevatedButton(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: const Color(0xFF2E7B32), // FGV Green
+                        foregroundColor: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                        padding: const EdgeInsets.symmetric(vertical: 18),
+                        elevation: 3,
+                        shadowColor: const Color(0xFF2E7B32).withOpacity(0.3),
+                      ),
+                      onPressed: () {
+                        // Handle login logic here
+                      },
+                      child: const Text(
+                        'Login',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          letterSpacing: 0.5,
+                        ),
+                      ),
+                    ),
+                  ),
+
+                  const SizedBox(height: 20),
+
+                  // Forgot Password Link
+                  Center(
+                    child: TextButton(
+                      onPressed: () {
+                        // Handle forgot password
+                      },
+                      child: const Text(
+                        'Forgot Password?',
+                        style: TextStyle(
+                          color: Color(0xFFFF8F00), // FGV Orange
+                          fontSize: 16,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+} 
+         
